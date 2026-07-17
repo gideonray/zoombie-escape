@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoombie Escape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- LOBBY SCREEN -->
+  <div id="lobby" class="screen active">
+    <h1 class="title">ZOOMBIE<br>ESCAPE</h1>
+    <p class="subtitle">Last one out leads the standup!</p>
+
+    <div id="lobby-menu">
+      <input id="player-name" type="text" placeholder="Your name" maxlength="20" autocomplete="off">
+      <button id="btn-create" class="btn">Create Room</button>
+
+      <div id="room-list-section">
+        <div class="divider">— or join a room —</div>
+        <div id="room-list">
+          <p class="hint">No rooms available</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="lobby-room" class="hidden">
+      <div class="room-header">
+        <span>Room hosted by <strong id="room-host-display"></strong></span>
+      </div>
+      <ul id="player-list"></ul>
+      <div id="host-controls" class="hidden">
+        <div class="bot-controls">
+          <input id="bot-name-input" type="text" placeholder="Bot name (team member)" maxlength="20" autocomplete="off">
+          <div class="bot-buttons">
+            <button id="btn-add-bot" class="btn-small">+ Add Bot</button>
+            <button id="btn-remove-bot" class="btn-small">- Remove</button>
+          </div>
+        </div>
+        <button id="btn-start" class="btn">Start Game</button>
+      </div>
+      <p id="waiting-msg" class="hint">Waiting for host to start…</p>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game" class="screen">
+    <canvas id="canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-health">
+        <div id="hud-health-bar"></div>
+      </div>
+      <div id="hud-weapon"></div>
+      <div id="hud-ammo"></div>
+    </div>
+
+    <div id="hud-timer"></div>
+    <div id="escape-list"></div>
+    <div id="respawn-overlay" class="hidden">
+      <span id="respawn-text">Respawning…</span>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results" class="screen">
+    <h2>ESCAPE COMPLETE</h2>
+    <div id="results-order"></div>
+    <div id="results-leader"></div>
+    <p class="hint">Returning to lobby…</p>
+  </div>
+
+  <script src="/js/game.js"></script>
+</body>
+</html>
